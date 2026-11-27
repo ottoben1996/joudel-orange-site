@@ -3,239 +3,788 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Joudel · Boulangerie, pâtisserie, chocolaterie à Orange</title>
-<meta name="description" content="Joudel, boulangerie pâtisserie chocolaterie au 337 avenue de Champlain à Orange. Découvrez nos créations : macaron framboise, tartelette passion, saint-honoré vanille et plus encore.">
-<meta name="theme-color" content="#F7F4EE">
-<meta name="robots" content="noindex">
+<title>Joudel — Boulangerie, Pâtisserie &amp; Chocolaterie à Orange</title>
+<meta name="description" content="Maison Joudel, boulangerie, pâtisserie et chocolaterie artisanale au 337 avenue de Champlain à Orange. Viennoiseries dès 6 h, créations pâtissières du jour et chocolats fins.">
+<meta name="theme-color" content="#FAF8F3">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://ottoben1996.github.io/joudel-orange-site/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Joudel · Orange">
-<meta property="og:title" content="Joudel · Boulangerie, pâtisserie, chocolaterie à Orange">
-<meta property="og:description" content="Macaron framboise, tartelette passion, saint-honoré vanille — la gourmandise se lève tôt, au 337 avenue de Champlain.">
+<meta property="og:site_name" content="Maison Joudel · Orange">
+<meta property="og:title" content="Joudel — Boulangerie, Pâtisserie &amp; Chocolaterie à Orange">
+<meta property="og:description" content="La gourmandise se lève tôt. Sept créations pâtissières, pains et chocolats façonnés au 337 avenue de Champlain à Orange.">
 <meta property="og:url" content="https://ottoben1996.github.io/joudel-orange-site/">
 <meta property="og:image" content="https://ottoben1996.github.io/joudel-orange-site/images/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Joudel · Boulangerie, pâtisserie, chocolaterie à Orange">
+<meta name="twitter:title" content="Joudel — Boulangerie, Pâtisserie &amp; Chocolaterie à Orange">
 <meta name="twitter:description" content="La gourmandise se lève tôt. Créations du jour, 337 avenue de Champlain, Orange.">
 <meta name="twitter:image" content="https://ottoben1996.github.io/joudel-orange-site/images/og.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="images/logo-joudel.svg" type="image/svg+xml">
+<link rel="alternate icon" href="images/logo-joudel.png" type="image/png">
+<link rel="preload" as="font" href="fonts/cormorant-garamond-normal-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/cormorant-garamond-italic-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/jost-normal-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="images/tarte-meringuee.webp" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
-<link rel="icon" href="images/logo-joudel.png" type="image/png">
-<script>document.documentElement.classList.add("anim");
-// filet de sécurité : si script.js ne s'exécute pas, on rend tout visible au bout d'1,2 s
-setTimeout(function () { if (!document.documentElement.hasAttribute("data-motion")) document.documentElement.classList.remove("anim"); }, 1200);</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Joudel — Boulangerie, Pâtisserie, Chocolaterie",
+  "image": "https://ottoben1996.github.io/joudel-orange-site/images/devanture-joudel.jpg",
+  "url": "https://ottoben1996.github.io/joudel-orange-site/",
+  "telephone": "+33677176913",
+  "servesCuisine": ["Boulangerie", "Pâtisserie française", "Chocolaterie"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "337 avenue de Champlain",
+    "addressLocality": "Orange",
+    "postalCode": "84100",
+    "addressCountry": "FR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 44.1452624,
+    "longitude": 4.8083713
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "06:00",
+      "closes": "19:30"
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "reviewCount": "232"
+  }
+}
+</script>
+<script>
+document.documentElement.classList.add("anim");
+setTimeout(function () {
+  if (!document.documentElement.hasAttribute("data-motion")) {
+    document.documentElement.classList.remove("anim");
+  }
+}, 1200);
+</script>
 </head>
 <body>
 
+<a class="evitement" href="#haut">Aller au contenu principal</a>
+
+<div class="grain-page" aria-hidden="true"></div>
+<div class="barre-progression" aria-hidden="true"></div>
+
+<!-- Rideau d'ouverture avec tracé SVG du monogramme -->
 <div class="rideau" aria-hidden="true">
-  <img class="rideau-logo" src="images/logo-joudel.png" alt="" width="120" height="120">
-  <p class="rideau-nom">JOUDEL</p>
-  <p class="rideau-ville">Boulangerie · Pâtisserie · Chocolaterie</p>
-  <span class="rideau-trait"></span>
+  <div class="rideau-coins">
+    <span>Orange · Vaucluse</span>
+    <span>337 av. de Champlain</span>
+  </div>
+  <div class="rideau-centre">
+    <svg class="rideau-svg" viewBox="0 0 100 100" fill="none" width="96" height="96">
+      <rect class="trace-cadre" x="10.5" y="10.5" width="79" height="79" stroke="#B08028" stroke-width="5.6"/>
+      <path class="trace-j" d="M46.8 18.4V66.8A11.9 11.9 0 0 1 23 66.8" stroke="#D0A038" stroke-width="5.6" stroke-linecap="butt"/>
+      <path class="trace-b1" d="M43.7 21.5H80.1" stroke="#D0A038" stroke-width="5.6" stroke-linecap="butt"/>
+      <path class="trace-b2" d="M29.7 37.2H80.1" stroke="#D0A038" stroke-width="5.6" stroke-linecap="butt"/>
+      <path class="trace-b3" d="M43.7 56.1H80.1" stroke="#D0A038" stroke-width="5.6" stroke-linecap="butt"/>
+    </svg>
+    <p class="rideau-nom">JOUDEL</p>
+    <p class="rideau-ville">Boulangerie · Pâtisserie · Chocolaterie</p>
+    <div class="rideau-jauge">
+      <span class="rideau-trait"></span>
+    </div>
+  </div>
+  <div class="rideau-bas">
+    <span>Fournée du matin</span>
+    <span class="rideau-chiffre" id="rideau-chiffre">00</span>
+  </div>
 </div>
 
-<div class="curseur" aria-hidden="true"><span class="curseur-texte">voir</span></div>
+<!-- Curseur contextuel (pointeur fin uniquement) -->
+<div class="curseur" aria-hidden="true">
+  <span class="curseur-point"></span>
+  <span class="curseur-anneau"></span>
+  <span class="curseur-texte">voir</span>
+</div>
 
+<!-- En-tête architectural -->
 <header class="entete">
-  <a class="marque" href="#haut">
-    <img class="marque-logo" src="images/logo-joudel.png" alt="" width="40" height="40">
-    <span class="marque-nom">Joudel</span>
-    <span class="marque-ville">Orange</span>
+  <a class="marque" href="#haut" aria-label="Joudel Orange — retour en haut">
+    <svg class="marque-svg" viewBox="0 0 100 100" fill="none" width="38" height="38" aria-hidden="true">
+      <rect x="10.5" y="10.5" width="79" height="79" stroke="#B08028" stroke-width="6.2"/>
+      <path d="M46.8 18.4V66.8A11.9 11.9 0 0 1 23 66.8" stroke="#D0A038" stroke-width="6.2"/>
+      <path d="M43.7 21.5H80.1" stroke="#D0A038" stroke-width="6.2"/>
+      <path d="M29.7 37.2H80.1" stroke="#D0A038" stroke-width="6.2"/>
+      <path d="M43.7 56.1H80.1" stroke="#D0A038" stroke-width="6.2"/>
+    </svg>
+    <span class="marque-pile">
+      <span class="marque-nom">Joudel</span>
+      <span class="marque-ville">Orange</span>
+    </span>
   </a>
+
   <nav class="nav" aria-label="Navigation principale">
-    <a href="#creations">Créations</a>
-    <a href="#maison">La maison</a>
-    <a href="#infos">Infos pratiques</a>
+    <a class="lien-roulant" href="#creations" data-texte="Créations"><span>Créations</span></a>
+    <a class="lien-roulant" href="#rythme" data-texte="Le rythme"><span>Le rythme</span></a>
+    <a class="lien-roulant" href="#maison" data-texte="La maison"><span>La maison</span></a>
+    <a class="lien-roulant" href="#infos" data-texte="Infos pratiques"><span>Infos pratiques</span></a>
   </nav>
+
+  <div class="entete-droite">
+    <a class="statut-boutique" href="#infos" id="statut-header" data-curseur="horaires">
+      <span class="statut-point" aria-hidden="true"></span>
+      <span class="statut-texte">Mar – dim · 6&nbsp;h – 19&nbsp;h&nbsp;30</span>
+    </a>
+    <button class="bouton-menu" type="button" id="bouton-menu" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+      <span class="bouton-menu-label">Menu</span>
+      <span class="bouton-menu-traits" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
 </header>
+
+<!-- Tiroir mobile plein écran -->
+<div class="menu-mobile" id="menu-mobile" hidden>
+  <div class="menu-mobile-interne">
+    <p class="menu-mobile-surtitre">Maison Joudel · Orange</p>
+    <nav class="menu-mobile-nav" aria-label="Navigation mobile">
+      <a href="#creations"><span class="menu-num">01</span><span>Créations</span></a>
+      <a href="#rythme"><span class="menu-num">02</span><span>Le rythme du four</span></a>
+      <a href="#maison"><span class="menu-num">03</span><span>La maison</span></a>
+      <a href="#infos"><span class="menu-num">04</span><span>Infos pratiques</span></a>
+    </nav>
+    <div class="menu-mobile-infos">
+      <p class="menu-mobile-statut" id="statut-mobile">Mardi – dimanche · 6&nbsp;h à 19&nbsp;h&nbsp;30</p>
+      <p>337 avenue de Champlain, 84100 Orange</p>
+      <a class="menu-mobile-tel" href="tel:+33677176913">06 77 17 69 13</a>
+    </div>
+  </div>
+</div>
 
 <main id="haut">
 
+  <!-- ==================== HERO SCULPTURAL ==================== -->
   <section class="hero">
-    <div class="hero-texte">
-      <h1><span class="ligne"><span class="ligne-int">La gourmandise</span></span><span class="ligne"><span class="ligne-int"><em class="mot-cle">se lève tôt.</em></span></span></h1>
-      <p class="hero-sous">Boulangerie, pâtisserie et chocolaterie au 337 avenue de Champlain, à Orange. Le four tourne dès 6&nbsp;h du matin, la vitrine se remplit, et le reste se découvre en boutique.</p>
-      <div class="hero-actions">
-        <a class="bouton bouton-plein" href="#creations">Voir les créations</a>
-        <a class="bouton bouton-ligne" href="#infos">Nous trouver</a>
+    <div class="hero-meta">
+      <span>Boulangerie · Pâtisserie · Chocolaterie</span>
+      <span class="hero-coords">44°08′43″N · 4°48′30″E — Orange</span>
+    </div>
+
+    <div class="hero-scene">
+      <div class="hero-texte">
+        <p class="hero-eyebrow" data-hero-fade>Avenue de Champlain · Depuis 2021</p>
+        <h1>
+          <span class="ligne"><span class="ligne-int">La gourmandise</span></span>
+          <span class="ligne"><span class="ligne-int"><em class="mot-cle">se lève tôt.</em></span></span>
+        </h1>
+        <p class="hero-sous" data-hero-fade>Boulangerie, pâtisserie et chocolaterie au 337 avenue de Champlain, à Orange. Le four tourne dès 6&nbsp;h du matin, la vitrine se remplit, et le reste se découvre en boutique.</p>
+        <div class="hero-actions" data-hero-fade>
+          <a class="bouton bouton-plein" href="#creations" data-curseur="explorer">
+            <span class="bouton-label">Voir les créations</span>
+            <span class="bouton-fleche" aria-hidden="true">↓</span>
+          </a>
+          <a class="bouton bouton-ligne" href="#infos" data-curseur="venir">
+            <span class="bouton-label">Nous trouver</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visuel">
+        <button class="piece-hero" type="button" data-ouvrir="3" data-curseur="déguster" aria-label="Découvrir les notes de dégustation de la Tarte meringuée">
+          <span class="sceau-hero-porteur" aria-hidden="true">
+            <svg class="sceau-hero" viewBox="0 0 320 320">
+              <defs>
+                <path id="cercle-sceau" d="M 160,160 m -138,0 a 138,138 0 1,1 276,0 a 138,138 0 1,1 -276,0"/>
+              </defs>
+              <circle cx="160" cy="160" r="154" fill="none" stroke="rgba(176,128,40,0.22)" stroke-width="0.75"/>
+              <line x1="160" y1="0" x2="160" y2="10" stroke="#B08028" stroke-width="1"/>
+              <line x1="160" y1="310" x2="160" y2="320" stroke="#B08028" stroke-width="1"/>
+              <line x1="0" y1="160" x2="10" y2="160" stroke="#B08028" stroke-width="1"/>
+              <line x1="310" y1="160" x2="320" y2="160" stroke="#B08028" stroke-width="1"/>
+              <text class="sceau-texte">
+                <textPath href="#cercle-sceau" startOffset="0%">MAISON JOUDEL · ORANGE · FAÇONNÉ CHAQUE MATIN · 337 AV. DE CHAMPLAIN · </textPath>
+              </text>
+            </svg>
+          </span>
+          <span class="piece-hero-orbite">
+            <picture>
+              <source srcset="images/tarte-meringuee.webp" type="image/webp">
+              <img src="images/tarte-meringuee.jpg" alt="Tarte meringuée de Joudel, grandes vagues de meringue dorées au chalumeau" width="1200" height="1200" fetchpriority="high">
+            </picture>
+          </span>
+        </button>
+        <p class="hero-legende" data-hero-fade>
+          <span class="hero-legende-num">Pièce 07</span>
+          <span>La tarte meringuée, dorée au chalumeau chaque matin</span>
+        </p>
       </div>
     </div>
-    <div class="hero-visuel">
-      <div class="arche arche-hero">
-        <img src="images/tarte-meringuee.jpg" alt="Tarte meringuée de Joudel, grandes vagues de meringue dorées au chalumeau" width="1200" height="1200">
+
+    <div class="hero-pied">
+      <div class="hero-indices">
+        <span><strong>4,8 / 5</strong> · 232 avis Google</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span><strong>6&nbsp;h – 19&nbsp;h&nbsp;30</strong> · Mardi au dimanche</span>
       </div>
-      <p class="hero-legende">La tarte meringuée, dorée au chalumeau chaque matin.</p>
+      <a class="scroll-invite" href="#creations" aria-label="Défiler vers les créations">
+        <span>Défiler</span>
+        <span class="scroll-fil" aria-hidden="true"></span>
+      </a>
     </div>
   </section>
 
-  <div class="barre-progression" aria-hidden="true"></div>
+  <!-- ==================== RUBAN CINÉTIQUE ==================== -->
   <div class="ruban" aria-hidden="true">
     <div class="ruban-piste">
       <div class="ruban-groupe">
-        <span>Macaron framboise</span><i>•</i><span>Tartelette passion</span><i>•</i><span>Dôme citron</span><i>•</i><span>Tarte meringuée</span><i>•</i><span>Éclair chocolat-noisette</span><i>•</i><span>Tartelette agrumes</span><i>•</i><span>Saint-Honoré vanille</span><i>•</i>
+        <span class="ruban-serif">Macaron framboise</span><i>◆</i><span>Pâtisserie du jour</span><i>◆</i>
+        <span class="ruban-serif">Tartelette passion</span><i>◆</i><span>Fermentation lente</span><i>◆</i>
+        <span class="ruban-serif">Dôme citron</span><i>◆</i><span>Chocolaterie</span><i>◆</i>
+        <span class="ruban-serif">Éclair chocolat-noisette</span><i>◆</i><span>Dès 6&nbsp;h du matin</span><i>◆</i>
+        <span class="ruban-serif">Tartelette agrumes</span><i>◆</i><span>Saint-Honoré vanille</span><i>◆</i>
+        <span class="ruban-serif">Tarte meringuée</span><i>◆</i>
       </div>
       <div class="ruban-groupe" aria-hidden="true">
-        <span>Macaron framboise</span><i>•</i><span>Tartelette passion</span><i>•</i><span>Dôme citron</span><i>•</i><span>Tarte meringuée</span><i>•</i><span>Éclair chocolat-noisette</span><i>•</i><span>Tartelette agrumes</span><i>•</i><span>Saint-Honoré vanille</span><i>•</i>
+        <span class="ruban-serif">Macaron framboise</span><i>◆</i><span>Pâtisserie du jour</span><i>◆</i>
+        <span class="ruban-serif">Tartelette passion</span><i>◆</i><span>Fermentation lente</span><i>◆</i>
+        <span class="ruban-serif">Dôme citron</span><i>◆</i><span>Chocolaterie</span><i>◆</i>
+        <span class="ruban-serif">Éclair chocolat-noisette</span><i>◆</i><span>Dès 6&nbsp;h du matin</span><i>◆</i>
+        <span class="ruban-serif">Tartelette agrumes</span><i>◆</i><span>Saint-Honoré vanille</span><i>◆</i>
+        <span class="ruban-serif">Tarte meringuée</span><i>◆</i>
       </div>
     </div>
   </div>
 
+  <!-- ==================== VITRINE : L'HERBIER SUCRÉ ==================== -->
   <section class="creations" id="creations">
-    <div class="section-tete">
-      <h2>En vitrine en ce moment</h2>
-      <p>Sept façons de finir un repas, ou de ne pas attendre le dessert. Sélectionnez un gâteau pour le voir en grand.</p>
+    <div class="conteneur">
+      <div class="section-tete section-tete-split" data-reveal>
+        <div>
+          <p class="surtitre">01 — En vitrine en ce moment</p>
+          <h2 class="titre-masque">
+            <span class="ligne"><span class="ligne-int">L&rsquo;herbier <em class="accent-serif">sucré</em></span></span>
+          </h2>
+        </div>
+        <div class="section-tete-droite">
+          <p>Sept façons de finir un repas, ou de ne pas attendre le dessert. Sélectionnez une pièce pour ouvrir ses notes de dégustation.</p>
+          <span class="compteur-vitrine">07 pièces photographiées en boutique</span>
+        </div>
+      </div>
+
+      <div class="herbier">
+        <!-- Rangée 1 : 01 & 02 -->
+        <div class="herbier-paire herbier-paire-a">
+          <article class="planche planche-grande" data-reveal>
+            <button class="carte" type="button" data-index="0" data-teinte="#FAF0F1" data-accent="#A82A3B" data-forme="rond" data-curseur="déguster">
+              <span class="planche-haut">
+                <span class="planche-num">N° 01</span>
+                <span class="planche-cat">Fruité · Fondant</span>
+              </span>
+              <span class="planche-scene">
+                <span class="coins" aria-hidden="true"></span>
+                <span class="planche-cadre">
+                  <picture>
+                    <source srcset="images/macaron-framboise.webp" type="image/webp">
+                    <img src="images/macaron-framboise.jpg" alt="Macaron framboise rouge saupoudré de sucre glace" width="819" height="819" loading="lazy">
+                  </picture>
+                </span>
+              </span>
+              <span class="planche-pied">
+                <span class="carte-nom">Macaron framboise</span>
+                <span class="carte-desc">Coque rouge, cœur framboise, voile de sucre glace.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="planche planche-decalee" data-reveal>
+            <button class="carte" type="button" data-index="1" data-teinte="#FDF4E6" data-accent="#C46B12" data-forme="rond" data-curseur="déguster">
+              <span class="planche-haut">
+                <span class="planche-num">N° 02</span>
+                <span class="planche-cat">Acidulé · Brillant</span>
+              </span>
+              <span class="planche-scene">
+                <span class="coins" aria-hidden="true"></span>
+                <span class="planche-cadre" data-parallax="0.05">
+                  <picture>
+                    <source srcset="images/tartelette-passion.webp" type="image/webp">
+                    <img src="images/tartelette-passion.jpg" alt="Tartelette passion au cœur orange brillant et fruit de la passion frais" width="873" height="873" loading="lazy">
+                  </picture>
+                </span>
+              </span>
+              <span class="planche-pied">
+                <span class="carte-nom">Tartelette passion</span>
+                <span class="carte-desc">Cœur brillant au fruit de la passion, graines croquantes.</span>
+              </span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Rangée 2 : 03 & 04 -->
+        <div class="herbier-paire herbier-paire-b">
+          <article class="planche planche-decalee" data-reveal>
+            <button class="carte" type="button" data-index="2" data-teinte="#FCF9E6" data-accent="#9E7E0B" data-forme="rond" data-curseur="déguster">
+              <span class="planche-haut">
+                <span class="planche-num">N° 03</span>
+                <span class="planche-cat">Vif · Velouté</span>
+              </span>
+              <span class="planche-scene">
+                <span class="coins" aria-hidden="true"></span>
+                <span class="planche-cadre" data-parallax="-0.04">
+                  <picture>
+                    <source srcset="images/dome-citron.webp" type="image/webp">
+                    <img src="images/dome-citron.jpg" alt="Dôme citron au glaçage miroir jaune, ruban de crème pochée et pointe végétale" width="1127" height="1127" loading="lazy">
+                  </picture>
+                </span>
+              </span>
+              <span class="planche-pied">
+                <span class="carte-nom">Dôme citron</span>
+                <span class="carte-desc">Glaçage miroir jaune, crème pochée, pointe de verdure.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="planche planche-grande" data-reveal>
+            <button class="carte" type="button" data-index="4" data-teinte="#F4EDE5" data-accent="#5E3A24" data-forme="long" data-curseur="déguster">
+              <span class="planche-haut">
+                <span class="planche-num">N° 04</span>
+                <span class="planche-cat">Intense · Torréfié</span>
+              </span>
+              <span class="planche-scene">
+                <span class="coins" aria-hidden="true"></span>
+                <span class="planche-cadre">
+                  <picture>
+                    <source srcset="images/eclair-chocolat-noisette.webp" type="image/webp">
+                    <img src="images/eclair-chocolat-noisette.jpg" alt="Éclair chocolat-noisette, crème pochée, plaque de chocolat noir et noisettes torréfiées" width="1100" height="1100" loading="lazy">
+                  </picture>
+                </span>
+              </span>
+              <span class="planche-pied">
+                <span class="carte-nom">Éclair chocolat-noisette</span>
+                <span class="carte-desc">Crème pochée, plaque de chocolat noir, noisettes torréfiées.</span>
+              </span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Rangée 3 : 05 & 06 -->
+        <div class="herbier-paire herbier-paire-a">
+          <article class="planche planche-grande" data-reveal>
+            <button class="carte" type="button" data-index="5" data-teinte="#FCF2E7" data-accent="#C26217" data-forme="rond" data-curseur="déguster">
+              <span class="planche-haut">
+                <span class="planche-num">N° 05</span>
+                <span class="planche-cat">Frais · Hespéridé</span>
+              </span>
+              <span class="planche-scene">
+                <span class="coins" aria-hidden="true"></span>
+                <span class="planche-cadre">
+                  <picture>
+                    <source srcset="images/tartelette-agrumes.webp" type="image/webp">
+                    <img src="images/tartelette-agrumes.jpg" alt="Tartelette agrumes, crème pochée en étoiles et quartiers d'orange frais" width="845" height="845" loading="lazy">
+                  </picture>
+                </span>
+              </span>
+              <span class="planche-pied">
+                <span class="carte-nom">Tartelette agrumes</span>
+                <span class="carte-desc">Crème pochée en étoiles, quartiers d&rsquo;orange frais.</span>
+              </span>
+            </button>
+          </article>
+
+          <article class="planche planche-decalee" data-reveal>
+            <button class="carte" type="button" data-index="6" data-teinte="#F9F3E7" data-accent="#946B1E" data-forme="long" data-curseur="déguster">
+              <span class="planche-haut">
+                <span class="planche-num">N° 06</span>
+                <span class="planche-cat">Caramélisé · Vanillé</span>
+              </span>
+              <span class="planche-scene">
+                <span class="coins" aria-hidden="true"></span>
+                <span class="planche-cadre" data-parallax="0.05">
+                  <picture>
+                    <source srcset="images/saint-honore-vanille.webp" type="image/webp">
+                    <img src="images/saint-honore-vanille.jpg" alt="Saint-Honoré vanille, deux choux caramélisés, crème vanille et gousse entière" width="1200" height="1200" loading="lazy">
+                  </picture>
+                </span>
+              </span>
+              <span class="planche-pied">
+                <span class="carte-nom">Saint-Honoré vanille</span>
+                <span class="carte-desc">Choux caramélisés, crème vanille, gousse entière.</span>
+              </span>
+            </button>
+          </article>
+        </div>
+
+        <!-- Diptyque final : 07 Tarte meringuée + Encart Or Saisonnier -->
+        <div class="herbier-final" data-reveal>
+          <article class="planche planche-signature">
+            <button class="carte" type="button" data-index="3" data-teinte="#FBF3E7" data-accent="#A66D28" data-forme="rond" data-curseur="déguster">
+              <span class="planche-haut">
+                <span class="planche-num">N° 07 · À partager</span>
+                <span class="planche-cat">Doré au chalumeau</span>
+              </span>
+              <span class="planche-scene">
+                <span class="coins" aria-hidden="true"></span>
+                <span class="planche-cadre">
+                  <picture>
+                    <source srcset="images/tarte-meringuee.webp" type="image/webp">
+                    <img src="images/tarte-meringuee.jpg" alt="Tarte meringuée entière aux grandes vagues de meringue dorée" width="1200" height="1200" loading="lazy">
+                  </picture>
+                </span>
+              </span>
+              <span class="planche-pied">
+                <span class="carte-nom">Tarte meringuée</span>
+                <span class="carte-desc">Grandes vagues de meringue, dorées au chalumeau.</span>
+              </span>
+            </button>
+          </article>
+
+          <aside class="carte-note">
+            <p class="note-surtitre">Calendrier &amp; sur mesure</p>
+            <h3 class="note-titre">Et selon la saison</h3>
+            <p>Galette des rois en janvier, bûches en décembre, tartes aux fruits quand le marché décide. Les gâteaux à partager et pièces montées se préparent sur commande, en boutique ou par téléphone.</p>
+            <ul class="note-saisons">
+              <li><span>Hiver</span><span>Galettes &amp; bûches</span></li>
+              <li><span>Printemps</span><span>Fraises &amp; agrumes</span></li>
+              <li><span>Toute l&rsquo;année</span><span>Gâteaux sur commande</span></li>
+            </ul>
+            <a class="note-lien" href="tel:+33677176913" data-curseur="appeler">
+              <span>Appeler le 06 77 17 69 13</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        </div>
+      </div>
     </div>
-    <ul class="grille">
-      <li>
-        <button class="carte" type="button" data-index="0">
-          <span class="arche"><img src="images/macaron-framboise.jpg" alt="Macaron framboise rouge saupoudré de sucre glace" width="1200" height="1200" loading="lazy"></span>
-          <span class="carte-nom">Macaron framboise</span>
-          <span class="carte-desc">Coque rouge, cœur framboise, voile de sucre glace.</span>
-        </button>
-      </li>
-      <li>
-        <button class="carte" type="button" data-index="1">
-          <span class="arche"><img src="images/tartelette-passion.jpg" alt="Tartelette passion au cœur orange brillant et demi fruit de la passion" width="905" height="1200" loading="lazy"></span>
-          <span class="carte-nom">Tartelette passion</span>
-          <span class="carte-desc">Cœur brillant au fruit de la passion, graines croquantes.</span>
-        </button>
-      </li>
-      <li>
-        <button class="carte" type="button" data-index="2">
-          <span class="arche"><img src="images/dome-citron.jpg" alt="Dôme citron au glaçage miroir jaune, ruban de crème pochée et feuille verte" width="1200" height="1200" loading="lazy"></span>
-          <span class="carte-nom">Dôme citron</span>
-          <span class="carte-desc">Glaçage miroir jaune, crème pochée, pointe de verdure.</span>
-        </button>
-      </li>
-      <li>
-        <button class="carte" type="button" data-index="3">
-          <span class="arche"><img src="images/tarte-meringuee.jpg" alt="Tarte meringuée entière aux grandes vagues de meringue dorée" width="1200" height="1200" loading="lazy"></span>
-          <span class="carte-nom">Tarte meringuée</span>
-          <span class="carte-desc">Grandes vagues de meringue, dorées au chalumeau.</span>
-        </button>
-      </li>
-      <li>
-        <button class="carte" type="button" data-index="4">
-          <span class="arche"><img src="images/eclair-chocolat-noisette.jpg" alt="Éclair chocolat-noisette, crème pochée, plaque de chocolat noir et noisettes torréfiées" width="905" height="1200" loading="lazy"></span>
-          <span class="carte-nom">Éclair chocolat-noisette</span>
-          <span class="carte-desc">Crème pochée, plaque de chocolat noir, noisettes torréfiées.</span>
-        </button>
-      </li>
-      <li>
-        <button class="carte" type="button" data-index="5">
-          <span class="arche"><img src="images/tartelette-agrumes.jpg" alt="Tartelette agrumes, crème pochée en étoiles et quartiers d'orange" width="905" height="1200" loading="lazy"></span>
-          <span class="carte-nom">Tartelette agrumes</span>
-          <span class="carte-desc">Crème pochée en étoiles, quartiers d'orange frais.</span>
-        </button>
-      </li>
-      <li>
-        <button class="carte" type="button" data-index="6">
-          <span class="arche"><img src="images/saint-honore-vanille.jpg" alt="Saint-Honoré vanille, deux choux caramélisés, crème vanille et gousse entière" width="1200" height="1200" loading="lazy"></span>
-          <span class="carte-nom">Saint-Honoré vanille</span>
-          <span class="carte-desc">Choux caramélisés, crème vanille, gousse entière.</span>
-        </button>
-      </li>
-      <li class="carte-note">
-        <p class="note-titre">Et selon la saison</p>
-        <p>Galette des rois en janvier, bûches en décembre, tartes aux fruits quand le marché décide. Les gâteaux à partager se préparent sur commande, en boutique ou par téléphone.</p>
-        <a class="note-lien" href="tel:+33677176913">Appeler le 06 77 17 69 13</a>
-      </li>
-    </ul>
   </section>
 
+  <!-- ==================== INTERLUDE SOMBRE : LE RYTHME DU FOUR ==================== -->
+  <section class="rythme bande-sombre" id="rythme">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="rythme-lueur" aria-hidden="true"></div>
+    <div class="conteneur rythme-grille">
+      <div class="rythme-colonne-fixe">
+        <p class="surtitre surtitre-or">02 — Le rythme du four</p>
+        <h2 class="titre-masque">
+          <span class="ligne"><span class="ligne-int">De la nuit</span></span>
+          <span class="ligne"><span class="ligne-int"><em class="accent-or">au comptoir.</em></span></span>
+        </h2>
+        <div class="horloge-bloc" aria-live="off">
+          <p class="horloge-label">Heure à l&rsquo;atelier</p>
+          <p class="horloge-valeur" id="horloge-valeur">04&nbsp;h&nbsp;30</p>
+          <div class="horloge-jauge" aria-hidden="true">
+            <span class="horloge-remplissage" id="horloge-remplissage"></span>
+          </div>
+          <p class="horloge-etape" id="horloge-etape">Étape 01 / 04 · Le pétrissage</p>
+        </div>
+      </div>
+
+      <ol class="rythme-chapitres">
+        <li class="chapitre actif" data-heure="04 h 30" data-etape="Étape 01 / 04 · Le pétrissage" data-progression="0.25" data-lueur="rgba(130, 156, 196, 0.17)" data-lueur-y="10%" data-reveal>
+          <span class="chapitre-heure">04&nbsp;h&nbsp;30</span>
+          <h3>Le pétrissage &amp; le temps long</h3>
+          <p>Avant que la rue ne s&rsquo;éveille, les pâtes prennent leur temps de fermentation et le feuilletage est tourné à la main. Silence, farine et gestes précis.</p>
+          <span class="chapitre-metier">Boulangerie</span>
+        </li>
+        <li class="chapitre" data-heure="06 h 00" data-etape="Étape 02 / 04 · La fournée" data-progression="0.5" data-lueur="rgba(228, 178, 76, 0.21)" data-lueur-y="34%" data-reveal>
+          <span class="chapitre-heure">06&nbsp;h&nbsp;00</span>
+          <h3>L&rsquo;ouverture &amp; la première fournée</h3>
+          <p>Les viennoiseries sortent du four, les pains croustillent et la vitrine s&rsquo;illumine au 337 avenue de Champlain. Le parfum du beurre chaud donne l&rsquo;heure au quartier.</p>
+          <span class="chapitre-metier">Viennoiserie</span>
+        </li>
+        <li class="chapitre" data-heure="12 h 00" data-etape="Étape 03 / 04 · Le déjeuner" data-progression="0.75" data-lueur="rgba(222, 176, 108, 0.16)" data-lueur-y="58%" data-reveal>
+          <span class="chapitre-heure">12&nbsp;h&nbsp;00</span>
+          <h3>La pause déjeuner sur le pouce</h3>
+          <p>Sandwichs frais, quiches dorées et salades préparées sur place le matin même. Le côté salé de la maison, avec la même exigence que le sucré.</p>
+          <span class="chapitre-metier">Traiteur du jour</span>
+        </li>
+        <li class="chapitre" data-heure="15 h 30" data-etape="Étape 04 / 04 · La vitrine sucrée" data-progression="1" data-lueur="rgba(186, 114, 58, 0.2)" data-lueur-y="78%" data-reveal>
+          <span class="chapitre-heure">15&nbsp;h&nbsp;30</span>
+          <h3>Pâtisseries fines &amp; chocolaterie</h3>
+          <p>Macarons, tartelettes, éclairs, Saint-Honoré et chocolats de la maison accompagnent le goûter et préparent les tables du soir jusqu&rsquo;à 19&nbsp;h&nbsp;30.</p>
+          <span class="chapitre-metier">Pâtisserie &amp; Chocolaterie</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ==================== LA MAISON + AVIS ÉDITORIAUX ==================== -->
   <section class="maison" id="maison">
-    <div class="maison-texte">
-      <h2>Une maison de quartier, avenue de Champlain</h2>
-      <p>Joudel, c'est une boulangerie, une pâtisserie et une chocolaterie sous le même toit. Les pâtes prennent leur temps de fermentation, les viennoiseries sortent du four le matin, et la vitrine change avec les saisons.</p>
-      <p>Il y a aussi de quoi déjeuner sur le pouce : sandwichs frais, quiches et salades, préparés sur place.</p>
-      <p>Le reste ne se raconte pas, ça se goûte. Poussez la porte.</p>
-    </div>
-    <div class="maison-visuel">
-      <div class="arche arche-maison">
-        <img src="images/devanture-joudel.jpg" alt="La devanture de Joudel, avenue de Champlain à Orange, vitrine noire et enseigne métal" width="684" height="448" loading="lazy">
+    <div class="conteneur">
+      <div class="maison-grille">
+        <div class="maison-texte" data-reveal>
+          <p class="surtitre">03 — La maison</p>
+          <h2 class="titre-masque">
+            <span class="ligne"><span class="ligne-int">Trois métiers,</span></span>
+            <span class="ligne"><span class="ligne-int"><em class="accent-serif">une seule porte.</em></span></span>
+          </h2>
+          <div class="maison-corps">
+            <p>Joudel, c&rsquo;est une boulangerie, une pâtisserie et une chocolaterie sous le même toit, avenue de Champlain à Orange. Les pâtes prennent leur temps de fermentation, les viennoiseries sortent du four dès l&rsquo;aube, et la vitrine change au fil des saisons.</p>
+            <p>Il y a aussi de quoi déjeuner sur le pouce&nbsp;: sandwichs frais, quiches et salades, préparés sur place chaque matin.</p>
+            <p class="maison-chute">Le reste ne se raconte pas, ça se goûte. Poussez la porte.</p>
+          </div>
+          <dl class="maison-chiffres">
+            <div>
+              <dt>Note Google</dt>
+              <dd>4,8<span>/5</span></dd>
+            </div>
+            <div>
+              <dt>Première fournée</dt>
+              <dd>06<span>h</span></dd>
+            </div>
+            <div>
+              <dt>Métiers réunis</dt>
+              <dd>03</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="maison-visuel" data-reveal>
+          <div class="cadre-maison">
+            <span class="cadre-maison-coin coin-hg" aria-hidden="true"></span>
+            <span class="cadre-maison-coin coin-bd" aria-hidden="true"></span>
+            <div class="cadre-maison-masque">
+              <picture>
+                <source srcset="images/devanture-joudel.webp" type="image/webp">
+                <img class="img-maison" src="images/devanture-joudel.jpg" alt="La devanture de Joudel, 337 avenue de Champlain à Orange, enseigne métal doré, vitrine noire et mur végétal" width="1286" height="896" loading="lazy">
+              </picture>
+            </div>
+          </div>
+          <div class="maison-legende">
+            <span>337 avenue de Champlain — Orange</span>
+            <span>Enseigne laiton &amp; mur végétal</span>
+          </div>
+        </div>
       </div>
-      <p class="hero-legende">La boutique, 337 avenue de Champlain.</p>
+
+      <!-- Voix de clients (avis Google vérifiés) -->
+      <div class="voix" data-reveal>
+        <div class="voix-entete">
+          <span class="surtitre">Ils en parlent · 232 avis Google</span>
+          <div class="voix-controles">
+            <button class="voix-btn" type="button" id="voix-prec" aria-label="Avis précédent" data-curseur="préc.">←</button>
+            <span class="voix-compteur" id="voix-compteur">01 / 03</span>
+            <button class="voix-btn" type="button" id="voix-suiv" aria-label="Avis suivant" data-curseur="suiv.">→</button>
+          </div>
+        </div>
+        <figure class="voix-scene" id="voix-scene" aria-live="polite">
+          <blockquote id="voix-texte">«&nbsp;Le croissant aux amandes est le meilleur que j&rsquo;aie jamais goûté. Le pain au chocolat était excellent aussi, service souriant, prix justes.&nbsp;»</blockquote>
+          <figcaption id="voix-meta">Avis Google · 5 / 5</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
+  <!-- ==================== INFOS PRATIQUES & CARTE ARCHITECTURALE ==================== -->
   <section class="infos" id="infos">
-    <div class="section-tete">
-      <h2>Infos pratiques</h2>
-    </div>
-    <div class="infos-grille">
-      <div class="infos-bloc">
-        <h3>Venir</h3>
-        <address>
-          337 avenue de Champlain<br>
-          84100 Orange
-        </address>
-        <p class="infos-detail">Arrêt de bus Ventoux (ligne 1) à 1 minute à pied. Parking de l'Arc de triomphe à 4 minutes. Entrée de plain-pied, places de parking adaptées à proximité.</p>
-        <a class="bouton bouton-plein" href="https://www.google.com/maps/dir/?api=1&destination=44.1452624,4.8083713" target="_blank" rel="noopener">Itinéraire</a>
+    <div class="conteneur">
+      <div class="section-tete section-tete-split" data-reveal>
+        <div>
+          <p class="surtitre">04 — Infos pratiques</p>
+          <h2 class="titre-masque">
+            <span class="ligne"><span class="ligne-int">Poussez <em class="accent-serif">la porte.</em></span></span>
+          </h2>
+        </div>
+        <div class="infos-statut-grand" id="statut-infos">
+          <span class="statut-point" aria-hidden="true"></span>
+          <span class="statut-texte">Ouvert du mardi au dimanche · 6&nbsp;h – 19&nbsp;h&nbsp;30</span>
+        </div>
       </div>
-      <div class="infos-bloc">
-        <h3>Horaires</h3>
-        <table class="horaires" id="horaires">
-          <tbody>
-            <tr><th scope="row">Lundi</th><td>Fermé</td></tr>
-            <tr><th scope="row">Mardi</th><td>6 h à 19 h 30</td></tr>
-            <tr><th scope="row">Mercredi</th><td>6 h à 19 h 30</td></tr>
-            <tr><th scope="row">Jeudi</th><td>6 h à 19 h 30</td></tr>
-            <tr><th scope="row">Vendredi</th><td>6 h à 19 h 30</td></tr>
-            <tr><th scope="row">Samedi</th><td>6 h à 19 h 30</td></tr>
-            <tr><th scope="row">Dimanche</th><td>6 h à 19 h 30</td></tr>
-          </tbody>
-        </table>
+
+      <div class="infos-grille">
+        <div class="infos-bloc" data-reveal>
+          <h3>Venir</h3>
+          <address>
+            337 avenue de Champlain<br>
+            84100 Orange, Vaucluse
+          </address>
+          <p class="infos-detail">Arrêt de bus Ventoux (ligne 1) à 1 minute à pied. Parking de l&rsquo;Arc de triomphe à 4 minutes. Entrée de plain-pied, places adaptées à proximité.</p>
+          <div class="infos-actions">
+            <a class="bouton bouton-plein" href="https://www.google.com/maps/dir/?api=1&destination=44.1452624,4.8083713" target="_blank" rel="noopener" data-curseur="itinéraire">
+              <span class="bouton-label">Itinéraire</span>
+              <span class="bouton-fleche" aria-hidden="true">↗</span>
+            </a>
+            <button class="bouton-texte" type="button" data-copier="337 avenue de Champlain, 84100 Orange" data-curseur="copier">
+              Copier l&rsquo;adresse
+            </button>
+          </div>
+        </div>
+
+        <div class="infos-bloc" data-reveal>
+          <h3>Horaires</h3>
+          <table class="horaires" id="horaires">
+            <tbody>
+              <tr><th scope="row">Lundi</th><td>Fermé</td></tr>
+              <tr><th scope="row">Mardi</th><td>6&nbsp;h à 19&nbsp;h&nbsp;30</td></tr>
+              <tr><th scope="row">Mercredi</th><td>6&nbsp;h à 19&nbsp;h&nbsp;30</td></tr>
+              <tr><th scope="row">Jeudi</th><td>6&nbsp;h à 19&nbsp;h&nbsp;30</td></tr>
+              <tr><th scope="row">Vendredi</th><td>6&nbsp;h à 19&nbsp;h&nbsp;30</td></tr>
+              <tr><th scope="row">Samedi</th><td>6&nbsp;h à 19&nbsp;h&nbsp;30</td></tr>
+              <tr><th scope="row">Dimanche</th><td>6&nbsp;h à 19&nbsp;h&nbsp;30</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="infos-bloc" data-reveal>
+          <h3>Commander</h3>
+          <p>Les gâteaux à partager, tartes de saison et pièces montées se préparent sur commande. Un appel suffit pour convenir des parfums, du jour et de l&rsquo;heure de retrait.</p>
+          <div class="infos-actions">
+            <a class="bouton bouton-ligne" href="tel:+33677176913" data-curseur="appeler">
+              <span class="bouton-label">06 77 17 69 13</span>
+            </a>
+            <button class="bouton-texte" type="button" data-copier="06 77 17 69 13" data-curseur="copier">
+              Copier le numéro
+            </button>
+          </div>
+        </div>
       </div>
-      <div class="infos-bloc">
-        <h3>Commander</h3>
-        <p>Les gâteaux à partager et les pièces montées se préparent sur commande. Un appel suffit pour convenir du jour et de l'heure de retrait.</p>
-        <a class="bouton bouton-ligne" href="tel:+33677176913">06 77 17 69 13</a>
+
+      <!-- Maquette 3D architecturale interactive (vrais bâtiments OpenStreetMap d'Orange, WebGL sans dépendance) -->
+      <div class="carte-quartier" data-reveal>
+        <div class="carte-quartier-entete">
+          <div class="carte-filtres" role="group" aria-label="Angles de vue de la maquette 3D">
+            <button class="carte-filtre actif" type="button" data-vue-3d="quartier" data-curseur="vue">Vue quartier</button>
+            <button class="carte-filtre" type="button" data-vue-3d="boutique" data-curseur="focus">Focus boutique</button>
+            <button class="carte-filtre" type="button" data-vue-3d="ventoux" data-curseur="trajet">Bus Ventoux · 1&nbsp;min</button>
+            <button class="carte-filtre" type="button" data-vue-3d="parking" data-curseur="trajet">Parking Arc · 4&nbsp;min</button>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=44.1452624,4.8083713" target="_blank" rel="noopener" data-curseur="carte">Ouvrir dans Google Maps ↗</a>
+        </div>
+
+        <div class="maquette-3d" id="maquette-3d">
+          <canvas class="maquette-canvas" data-curseur="pivoter" aria-label="Maquette 3D interactive du quartier de la Maison Joudel, 337 avenue de Champlain à Orange"></canvas>
+          <div class="maquette-pins"></div>
+
+          <div class="maquette-boussole-wrap" aria-hidden="true">
+            <div class="maquette-boussole" id="maquette-boussole">
+              <span class="boussole-fleche"></span>
+              <span class="boussole-n">N</span>
+            </div>
+            <span class="maquette-indice">Glisser 360°</span>
+          </div>
+
+          <div class="maquette-controles" role="group" aria-label="Contrôles de caméra 3D">
+            <button type="button" id="maquette-zoom-plus" aria-label="Zoomer sur la maquette">+</button>
+            <button type="button" id="maquette-zoom-moins" aria-label="Dézoomer la maquette">−</button>
+            <button type="button" id="maquette-reset" aria-label="Réinitialiser la vue">⟲</button>
+          </div>
+        </div>
+
+        <div class="maquette-pied">
+          <span id="carte-note">Glissez pour pivoter la maquette 3D du quartier · 337 av. de Champlain</span>
+          <span class="maquette-credit">Maquette 3D · 662 bâtiments réels · © OpenStreetMap</span>
+        </div>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="pied">
+<!-- ==================== FOOTER MONUMENTAL ==================== -->
+<footer class="pied bande-sombre">
   <div class="grain" aria-hidden="true"></div>
-  <div class="pied-grille">
-    <div class="pied-bloc">
-      <img class="pied-logo" src="images/logo-joudel-blanc.png" alt="" width="56" height="56" loading="lazy">
-      <p class="pied-marque">Joudel</p>
-      <p class="pied-note">Ce site présente la maison. Tout se découvre et se commande en boutique.</p>
+  <div class="conteneur">
+    <div class="pied-grille">
+      <div class="pied-bloc">
+        <svg class="pied-svg" viewBox="0 0 100 100" fill="none" width="52" height="52" aria-hidden="true">
+          <rect x="10.5" y="10.5" width="79" height="79" stroke="#D4A94B" stroke-width="6"/>
+          <path d="M46.8 18.4V66.8A11.9 11.9 0 0 1 23 66.8" stroke="#FAF8F3" stroke-width="6"/>
+          <path d="M43.7 21.5H80.1" stroke="#FAF8F3" stroke-width="6"/>
+          <path d="M29.7 37.2H80.1" stroke="#FAF8F3" stroke-width="6"/>
+          <path d="M43.7 56.1H80.1" stroke="#FAF8F3" stroke-width="6"/>
+        </svg>
+        <p class="pied-note">Ce site présente la maison. Tout se découvre, se goûte et se commande en boutique, avenue de Champlain.</p>
+      </div>
+
+      <div class="pied-bloc">
+        <p class="pied-titre">Coordonnées</p>
+        <p class="pied-ligne">Boulangerie · Pâtisserie · Chocolaterie</p>
+        <p class="pied-ligne">337 avenue de Champlain, 84100 Orange</p>
+        <p class="pied-ligne"><a href="tel:+33677176913" data-curseur="appeler">06 77 17 69 13</a></p>
+      </div>
+
+      <div class="pied-bloc pied-bloc-droite">
+        <p class="pied-titre">Horaires</p>
+        <p class="pied-ligne">Mardi au dimanche · 6&nbsp;h à 19&nbsp;h&nbsp;30</p>
+        <p class="pied-ligne pied-ferme">Fermé le lundi</p>
+        <a class="bouton-haut" href="#haut" data-curseur="haut">
+          <span>Retour en haut</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
     </div>
-    <div class="pied-bloc pied-coord">
-      <p class="pied-ligne">Boulangerie · Pâtisserie · Chocolaterie</p>
-      <p class="pied-ligne">337 avenue de Champlain, 84100 Orange</p>
-      <p class="pied-ligne"><a href="tel:+33677176913">06 77 17 69 13</a></p>
-      <p class="pied-ligne">Ouvert du mardi au dimanche, de 6 h à 19 h 30.</p>
+
+    <div class="pied-monument" aria-hidden="true">
+      <span>JOUDEL</span>
+    </div>
+
+    <div class="pied-bas">
+      <p>© <span id="annee">2026</span> Maison Joudel — Orange, Vaucluse.</p>
+      <p>Site vitrine · Aucune donnée personnelle collectée, aucun cookie.</p>
     </div>
   </div>
-  <p class="pied-bas">© <span id="annee">2026</span> Joudel — Orange. Site vitrine, aucune donnée personnelle collectée.</p>
 </footer>
 
-<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-nom">
-  <div class="lightbox-barre">
-    <button class="lightbox-fermer" type="button" aria-label="Fermer">
-      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
-    </button>
+<!-- ==================== FICHE DÉGUSTATION PLEIN ÉCRAN (FLIP) ==================== -->
+<dialog class="lightbox" id="lightbox" tabindex="-1" aria-labelledby="lightbox-nom">
+  <div class="lightbox-enveloppe">
+    <div class="lightbox-barre">
+      <span class="lightbox-compteur" id="lightbox-compteur">01 / 07</span>
+      <span class="lightbox-marque">Maison Joudel · Fiche de dégustation</span>
+      <button class="lightbox-fermer" type="button" aria-label="Fermer la fiche">
+        <span class="lightbox-fermer-txt">Fermer</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+      </button>
+    </div>
+
+    <div class="lightbox-corps">
+      <div class="lightbox-scene">
+        <span class="lightbox-chiffre-fond" id="lightbox-chiffre-fond" aria-hidden="true">01</span>
+        <div class="lightbox-image">
+          <img id="lightbox-img" alt="">
+        </div>
+      </div>
+
+      <div class="lightbox-details">
+        <p class="lightbox-cat" id="lightbox-cat"></p>
+        <h2 class="lightbox-nom" id="lightbox-nom"></h2>
+        <p class="lightbox-desc" id="lightbox-desc"></p>
+
+        <div class="lightbox-bloc">
+          <p class="lightbox-sous-titre">Architecture &amp; textures</p>
+          <ol class="lightbox-couches" id="lightbox-couches"></ol>
+        </div>
+
+        <div class="lightbox-bloc">
+          <p class="lightbox-sous-titre">Notes gustatives</p>
+          <ul class="lightbox-notes" id="lightbox-notes"></ul>
+        </div>
+
+        <div class="lightbox-pied-fiche">
+          <p class="lightbox-conseil" id="lightbox-conseil"></p>
+          <a class="lightbox-appel" href="tel:+33677176913">Commander en grand format · 06 77 17 69 13</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lightbox-navigation">
+      <button class="lightbox-nav lightbox-prec" type="button" aria-label="Création précédente">
+        <span aria-hidden="true">←</span>
+        <span class="lightbox-nav-nom" id="lightbox-prec-nom">Précédente</span>
+      </button>
+      <button class="lightbox-nav lightbox-suiv" type="button" aria-label="Création suivante">
+        <span class="lightbox-nav-nom" id="lightbox-suiv-nom">Suivante</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
   </div>
-  <button class="lightbox-nav lightbox-prec" type="button" aria-label="Gâteau précédent">‹</button>
-  <figure>
-    <div class="lightbox-image"><img id="lightbox-img" alt=""></div>
-    <figcaption>
-      <span class="lightbox-nom" id="lightbox-nom"></span>
-      <span class="lightbox-desc" id="lightbox-desc"></span>
-    </figcaption>
-  </figure>
-  <button class="lightbox-nav lightbox-suiv" type="button" aria-label="Gâteau suivant">›</button>
 </dialog>
 
 <script src="script.js"></script>
+<script src="data/quartier-orange.js" defer></script>
+<script src="maquette3d.js" defer></script>
 </body>
 </html>
