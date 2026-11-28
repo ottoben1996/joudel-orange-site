@@ -605,6 +605,7 @@
   });
 
   dialog.addEventListener("click", (e) => {
+    if (e.target !== dialog || (e.clientX === 0 && e.clientY === 0)) return;
     const r = dialog.getBoundingClientRect();
     const dedans = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
     if (!dedans) fermerAvecRetour();
@@ -1098,7 +1099,88 @@
     }
   }
 
-  /* ---------- 13. Année dynamique ---------- */
+  /* ---------- 13. Ambiance sonore tactile (Web Audio API pure, opt-in) ---------- */
+  const btnSon = document.getElementById("bouton-son");
+  let audioCtx = null;
+  let sonActif = false;
+
+  function jouerSon(type) {
+    if (!sonActif || reduit) return;
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      if (type === "chime") {
+        // Tintement feutré laiton/céramique (solfège doux)
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(659.25, now);
+        osc.frequency.exponentialRampToValueAtTime(987.77, now + 0.045);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.022, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.17);
+      } else if (type === "click") {
+        // Touche tactile sèche et douce
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.032);
+        gain.gain.setValueAtTime(0.028, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      } else if (type === "whoosh") {
+        // Souffle papier à l'ouverture d'une fiche
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(440, now + 0.12);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.024, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      }
+    } catch {}
+  }
+
+  window.joudelSon = jouerSon;
+
+  if (btnSon) {
+    btnSon.addEventListener("click", () => {
+      sonActif = !sonActif;
+      btnSon.classList.toggle("actif", sonActif);
+      btnSon.setAttribute("aria-pressed", String(sonActif));
+      btnSon.setAttribute("aria-label", sonActif ? "Couper le retour sonore" : "Activer le retour sonore");
+      if (sonActif) jouerSon("chime");
+    });
+
+    if (pointeurFin) {
+      cartes.forEach((c) => c.addEventListener("mouseenter", () => jouerSon("chime")));
+    }
+    cartes.forEach((c) => c.addEventListener("click", () => jouerSon("whoosh")));
+    document.querySelectorAll(".bouton, .carte-filtre, .voix-btn").forEach((b) => {
+      b.addEventListener("click", () => jouerSon("click"));
+    });
+  }
+
+  /* ---------- 14. Année dynamique ---------- */
   const annee = document.getElementById("annee");
   if (annee) annee.textContent = String(new Date().getFullYear());
 })();

@@ -196,10 +196,104 @@
       pushTri(p1[0], 0, p1[1], p2[0], 0, p2[1], p2[0], h, p2[1], nx, 0, nz, wallCol[0], wallCol[1], wallCol[2]);
       pushTri(p1[0], 0, p1[1], p2[0], h, p2[1], p1[0], h, p1[1], nx, 0, nz, wallCol[0], wallCol[1], wallCol[2]);
 
+      // Vitrine lumineuse et bandeau laiton sur les façades de la Maison Joudel
+      if (isJoudel && len > 3.0) {
+        const inset = 0.14;
+        const off = 0.08;
+        const ux = dx / len, uz = dz / len;
+        const ax = p1[0] + ux * inset + nx * off, az = p1[1] + uz * inset + nz * off;
+        const bx = p2[0] - ux * inset + nx * off, bz = p2[1] - uz * inset + nz * off;
+        // Vitrine chaude ambrée (rez-de-chaussée 0.4m -> 3.2m)
+        pushTri(ax, 0.4, az, bx, 0.4, bz, bx, 3.2, bz, nx, 0, nz, 0.99, 0.78, 0.42);
+        pushTri(ax, 0.4, az, bx, 3.2, bz, ax, 3.2, az, nx, 0, nz, 0.99, 0.78, 0.42);
+        // Bandeau d'enseigne or laiton (3.45m -> 4.15m)
+        pushTri(ax, 3.45, az, bx, 3.45, bz, bx, 4.15, bz, nx, 0, nz, 0.84, 0.67, 0.30);
+        pushTri(ax, 3.45, az, bx, 4.15, bz, ax, 4.15, az, nx, 0, nz, 0.84, 0.67, 0.30);
+      }
+
       pushEdge(p1[0], h + 0.05, p1[1], p2[0], h + 0.05, p2[1], edgeRgba[0], edgeRgba[1], edgeRgba[2], edgeRgba[3]);
       if (isJoudel || len > 5.5) {
         pushEdge(p1[0], 0.05, p1[1], p1[0], h + 0.05, p1[1], edgeRgba[0], edgeRgba[1], edgeRgba[2], edgeRgba[3] * 0.7);
       }
+    }
+  }
+
+  // Boîtes englobantes des bâtiments pour éviter qu'un arbre n'intersecte un mur
+  const batBounds = data.buildings.map((b) => {
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const p of b.p) {
+      if (p[0] < minX) minX = p[0];
+      if (p[0] > maxX) maxX = p[0];
+      if (p[1] < minZ) minZ = p[1];
+      if (p[1] > maxZ) maxZ = p[1];
+    }
+    return [minX - 1.8, maxX + 1.8, minZ - 1.8, maxZ + 1.8];
+  });
+  function estLibreBatiment(x, z) {
+    for (let i = 0; i < batBounds.length; i++) {
+      const bb = batBounds[i];
+      if (x >= bb[0] && x <= bb[1] && z >= bb[2] && z <= bb[3]) return false;
+    }
+    return true;
+  }
+
+  // Platanes provençaux stylisés le long des axes principaux d'Orange
+  function ajouterArbre(tx, tz, taille) {
+    const troncR = 0.34 * taille;
+    const troncH = 3.2 * taille;
+    const courR = 2.35 * taille;
+    const cy = troncH + courR * 0.65;
+    const cTronc = [0.42, 0.34, 0.25];
+    const cFeuille = [0.34, 0.45, 0.26];
+    const cFeuilleClair = [0.43, 0.54, 0.33];
+
+    // Tronc carré discret
+    const s = troncR;
+    const faces = [
+      [[-s, -s], [s, -s], 0, -1],
+      [[s, -s], [s, s], 1, 0],
+      [[s, s], [-s, s], 0, 1],
+      [[-s, s], [-s, -s], -1, 0],
+    ];
+    for (const [a, b, nx, nz] of faces) {
+      pushTri(tx + a[0], 0, tz + a[1], tx + b[0], 0, tz + b[1], tx + b[0], troncH, tz + b[1], nx, 0, nz, cTronc[0], cTronc[1], cTronc[2]);
+      pushTri(tx + a[0], 0, tz + a[1], tx + b[0], troncH, tz + b[1], tx + a[0], troncH, tz + a[1], nx, 0, nz, cTronc[0], cTronc[1], cTronc[2]);
+    }
+    // Houppier octaédrique architectural (léger & sculptural)
+    const haut = cy + courR * 0.95;
+    const bas = cy - courR * 0.65;
+    const ring = [[courR, 0], [0, courR], [-courR, 0], [0, -courR]];
+    for (let i = 0; i < 4; i++) {
+      const p1 = ring[i], p2 = ring[(i + 1) % 4];
+      const nx = (p1[0] + p2[0]) * 0.5 / courR, nz = (p1[1] + p2[1]) * 0.5 / courR;
+      pushTri(tx + p1[0], cy, tz + p1[1], tx + p2[0], cy, tz + p2[1], tx, haut, tz, nx, 0.6, nz, cFeuilleClair[0], cFeuilleClair[1], cFeuilleClair[2]);
+      pushTri(tx + p2[0], cy, tz + p2[1], tx + p1[0], cy, tz + p1[1], tx, bas, tz, nx, -0.5, nz, cFeuille[0], cFeuille[1], cFeuille[2]);
+    }
+  }
+
+  let arbreIdx = 0;
+  for (const rd of data.roads) {
+    if (!rd.k || rd.p.length < 2) continue;
+    let cumul = 14;
+    for (let i = 0; i < rd.p.length - 1; i++) {
+      const [x1, z1] = rd.p[i];
+      const [x2, z2] = rd.p[i + 1];
+      const len = Math.hypot(x2 - x1, z2 - z1);
+      if (len < 0.5) continue;
+      const dx = (x2 - x1) / len, dz = (z2 - z1) / len;
+      const px = -dz * (rd.w * 0.5 + 1.3), pz = dx * (rd.w * 0.5 + 1.3);
+      while (cumul < len) {
+        const cote = arbreIdx % 2 === 0 ? 1 : -1;
+        const ax = x1 + dx * cumul + px * cote;
+        const az = z1 + dz * cumul + pz * cote;
+        const distOrig = Math.hypot(ax, az);
+        if (distOrig < 270 && distOrig > 14 && estLibreBatiment(ax, az)) {
+          ajouterArbre(ax, az, 0.92 + (arbreIdx % 3) * 0.11);
+        }
+        arbreIdx++;
+        cumul += 26;
+      }
+      cumul -= len;
     }
   }
 
