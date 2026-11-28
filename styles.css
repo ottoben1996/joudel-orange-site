@@ -96,6 +96,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
   scroll-behavior: auto;
@@ -743,8 +744,6 @@ button { font: inherit; color: inherit; }
   padding: 15.5%;
   background-color: var(--papier);
   isolation: isolate;
-  border: 0;
-  cursor: pointer;
 }
 
 .sceau-hero-porteur {
@@ -775,11 +774,23 @@ button { font: inherit; color: inherit; }
 
 /* mix-blend-mode sans filter CSS pour compatibilité GPU totale (Chrome / Brave / Safari) */
 .piece-hero-orbite {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
   mix-blend-mode: multiply;
   transition: transform 0.75s var(--courbe);
+}
+.piece-hero-orbite.mode-3d { mix-blend-mode: normal; }
+
+.piece-hero-bouton {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
 }
 .piece-hero picture { display: contents; }
 .piece-hero img {
@@ -788,12 +799,28 @@ button { font: inherit; color: inherit; }
   object-fit: contain;
 }
 
+.piece-hero-3d {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
+}
+.piece-hero-3d:active { cursor: grabbing; }
+.three-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
 .hero-legende {
   margin: 0.65rem 0 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.65rem 0.85rem;
   flex-wrap: wrap;
   text-align: center;
   font-size: 0.76rem;
@@ -808,6 +835,23 @@ button { font: inherit; color: inherit; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--or-texte);
+}
+.bouton-3d-toggle {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--encre);
+  background: transparent;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--encre);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.bouton-3d-toggle:hover,
+.bouton-3d-toggle.actif {
+  background: var(--encre);
+  color: var(--or-clair);
 }
 
 .hero-pied {
@@ -1984,6 +2028,42 @@ button { font: inherit; color: inherit; }
   place-items: center;
   mix-blend-mode: multiply;
 }
+.lightbox-3d {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 84%, transparent 100%);
+}
+.lightbox-3d:active { cursor: grabbing; }
+.lightbox-mode {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  margin-top: 0.75rem;
+  border: 1px solid var(--filet);
+  background: rgba(255, 255, 255, 0.65);
+}
+.mode-btn {
+  padding: 0.42rem 0.9rem;
+  background: transparent;
+  border: 0;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gris);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.mode-btn.actif {
+  background: var(--encre);
+  color: var(--papier);
+}
 .lightbox-image img {
   width: 100%;
   height: 100%;
@@ -2250,7 +2330,7 @@ button { font: inherit; color: inherit; }
   .bouton-ligne:hover { color: var(--papier); }
   .bouton:hover .bouton-fleche { transform: translateY(3px); }
 
-  .piece-hero:hover .piece-hero-orbite { transform: scale(1.045) rotate(5deg); }
+  .piece-hero:hover .piece-hero-orbite:not(.mode-3d) { transform: scale(1.045) rotate(5deg); }
 
   .carte:hover .coins { opacity: 1; transform: scale(1); }
   .carte[data-forme="rond"]:hover .planche-cadre img { transform: scale(1.06) rotate(4deg); }

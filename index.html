@@ -195,7 +195,7 @@ setTimeout(function () {
       </div>
 
       <div class="hero-visuel">
-        <button class="piece-hero" type="button" data-ouvrir="3" data-curseur="déguster" aria-label="Découvrir les notes de dégustation de la Tarte meringuée">
+        <div class="piece-hero">
           <span class="sceau-hero-porteur" aria-hidden="true">
             <svg class="sceau-hero" viewBox="0 0 320 320">
               <defs>
@@ -212,16 +212,20 @@ setTimeout(function () {
             </svg>
           </span>
           <span class="piece-hero-orbite">
-            <picture>
-              <source srcset="images/tarte-meringuee.webp" type="image/webp">
-              <img src="images/tarte-meringuee.jpg" alt="Tarte meringuée de Joudel, grandes vagues de meringue dorées au chalumeau" width="1200" height="1200" fetchpriority="high">
-            </picture>
+            <button class="piece-hero-bouton" type="button" data-ouvrir="3" data-curseur="déguster" aria-label="Découvrir les notes de dégustation de la Tarte meringuée">
+              <picture>
+                <source srcset="images/tarte-meringuee.webp" type="image/webp">
+                <img src="images/tarte-meringuee.jpg" alt="Tarte meringuée de Joudel, grandes vagues de meringue dorées au chalumeau" width="1200" height="1200" fetchpriority="high">
+              </picture>
+            </button>
+            <div class="piece-hero-3d" id="hero-3d-slot" data-curseur="pivoter" hidden></div>
           </span>
-        </button>
-        <p class="hero-legende" data-hero-fade>
+        </div>
+        <div class="hero-legende" data-hero-fade>
           <span class="hero-legende-num">Pièce 07</span>
           <span>La tarte meringuée, dorée au chalumeau chaque matin</span>
-        </p>
+          <button class="bouton-3d-toggle" type="button" id="hero-3d-toggle" aria-pressed="false" data-curseur="3D" hidden>Vue 3D · 360°</button>
+        </div>
       </div>
     </div>
 
@@ -746,6 +750,11 @@ setTimeout(function () {
         <div class="lightbox-image">
           <img id="lightbox-img" alt="">
         </div>
+        <div class="lightbox-3d" id="lightbox-3d-slot" hidden></div>
+        <div class="lightbox-mode" id="lightbox-mode" role="group" aria-label="Mode d'affichage" hidden>
+          <button type="button" class="mode-btn actif" data-mode="2d">Photo</button>
+          <button type="button" class="mode-btn" data-mode="3d">Objet 3D · 360°</button>
+        </div>
       </div>
 
       <div class="lightbox-details">
@@ -786,5 +795,6 @@ setTimeout(function () {
 <script src="script.js"></script>
 <script src="data/quartier-orange.js" defer></script>
 <script src="maquette3d.js" defer></script>
+<script src="three-vitrine.js" defer></script>
 </body>
 </html>

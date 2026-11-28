@@ -405,6 +405,7 @@
     const poser = () => {
       dialog.style.setProperty("--dialog-teinte", item.teinte);
       dialog.style.setProperty("--dialog-accent", item.accent);
+      dialog.dataset.cle = String(item.cle);
       dialog.dataset.forme = item.cle === 4 || item.cle === 6 ? "long" : "rond";
       img.src = item.webp;
       img.onerror = () => { img.onerror = null; img.src = item.jpg; };
